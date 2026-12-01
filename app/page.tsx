@@ -1,9 +1,13 @@
-import { siteConfig } from "@/config/site";
+import { Header } from "@/components/layout/header";
+import { Hero } from "@/components/sections/hero/hero";
 
 export default function Home() {
   return (
-    <main className="flex flex-1 items-center justify-center p-6">
-      <h1 className="text-4xl font-semibold">{siteConfig.name}</h1>
-    </main>
+    <>
+      <Header />
+      <main className="pb-16">
+        <Hero />
+      </main>
+    </>
   );
 }
