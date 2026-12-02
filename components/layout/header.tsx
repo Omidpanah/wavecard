@@ -32,7 +32,7 @@ export function Header() {
               <Logo />
             </Link>
             <div className="flex items-center gap-1 justify-self-end">
-              <ButtonLink href="#brands" className="h-11 px-5 text-sm md:px-6">
+              <ButtonLink href="/#brands" className="h-11 px-5 text-sm md:px-6">
                 شروع خرید
               </ButtonLink>
               <MobileMenu />

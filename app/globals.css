@@ -8,6 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  /* Blue for trust surfaces, close to the navy of the WaveCard logo. */
+  --color-trust: #3d7fe0;
   --color-brand-apple-from: #f6a623;
   --color-brand-apple-to: #d6248c;
   --color-brand-google-play-from: #1fa67a;

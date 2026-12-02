@@ -1,15 +1,11 @@
-import { Header } from "@/components/layout/header";
 import { Hero } from "@/components/sections/hero/hero";
 import { PopularProducts } from "@/components/sections/popular-products/popular-products";
 
 export default function Home() {
   return (
-    <>
-      <Header />
-      <main className="pb-24">
-        <Hero />
-        <PopularProducts />
-      </main>
-    </>
+    <main className="flex-1 pb-24 lg:pb-32">
+      <Hero />
+      <PopularProducts />
+    </main>
   );
 }

@@ -1,6 +1,6 @@
-# Wavecard Pro: rules for coding agents
+# WaveCard: rules for coding agents
 
-Wavecard Pro sells digital gift cards (Apple, Google Play and others) to Persian
+WaveCard sells digital gift cards (Apple, Google Play and others) to Persian
 speakers. These rules describe how the project is built. Follow them for every
 change. When a rule and a request conflict, ask the user before going ahead.
 
@@ -110,7 +110,7 @@ public/               Static files
 - Use `useMutation` for writes, and invalidate or update the affected queries in
   `onSuccess`.
 - Set up the provider, server prefetching and hydration as in
-  `node_modules/next/dist/docs/01-app/02-guides/client-side-data-fetching/tanstack-query.md`:
+  `node_modules/next/dist/docs/app/guides/client-side-data-fetching/tanstack-query.md`:
   one `QueryClient` per server render, one shared client in the browser, a sensible
   default `staleTime`, and queries needed on first render behind `<Suspense>`.
 - Load TanStack Query Devtools in development only.

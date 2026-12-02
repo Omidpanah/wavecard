@@ -1,4 +1,4 @@
-# Wavecard Pro
+# WaveCard
 
 Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Motion and Swiper.
 

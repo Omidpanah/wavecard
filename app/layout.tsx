@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Vazirmatn } from "next/font/google";
+import { Footer } from "@/components/layout/footer/footer";
+import { Header } from "@/components/layout/header";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -38,7 +40,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       dir={siteConfig.dir}
       className={`${vazirmatn.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      <body className="flex min-h-full flex-col font-sans">
+        <Header />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

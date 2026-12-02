@@ -111,7 +111,7 @@ export function MobileMenu() {
             style={{ "--i": mainNav.length } as CSSProperties}
           >
             <ButtonLink
-              href="#brands"
+              href="/#brands"
               onClick={close}
               className="h-12 w-full text-base"
             >
