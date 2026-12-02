@@ -8,6 +8,14 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-brand-apple-from: #f6a623;
+  --color-brand-apple-to: #d6248c;
+  --color-brand-google-play-from: #1fa67a;
+  --color-brand-google-play-to: #045c43;
+  --color-brand-playstation-from: #1f7ae0;
+  --color-brand-playstation-to: #0b2d78;
+  --color-brand-steam-from: #3a6a8c;
+  --color-brand-steam-to: #121a26;
   --font-sans: var(--font-vazirmatn);
   --font-mono: var(--font-geist-mono);
 }
