@@ -183,9 +183,10 @@ positioning, so that logic is never written by hand.
   with `direction="rtl"`, so keyboard navigation and popup placement follow RTL.
 - Base UI components are Client Components. Keep each one in the smallest
   `"use client"` component that needs it.
-- Swiper stays the carousel, since Base UI has none. The mobile menu in
-  `components/layout/mobile-menu.tsx` predates this rule and uses a native
-  `<dialog>`; move it to Base UI's Drawer or Dialog the next time it changes.
+- Swiper stays the carousel, since Base UI has none.
+- `components/providers.tsx` holds the `DirectionProvider`, and
+  `components/ui/dialog.tsx` the styled Dialog; the mobile menu shows how to
+  use it.
 
 ## Icons, images and fonts
 

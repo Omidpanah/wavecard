@@ -2,84 +2,89 @@
 
 import { ChevronLeft, Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ButtonLink } from "@/components/button-link";
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogPopup,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { mainNav } from "@/config/navigation";
+import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 
 const iconButton =
   "flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
+/** Items fade in one after another once the panel opens. */
+const itemClass = cn(
+  "transition-[opacity,translate] delay-[calc(60ms+var(--i)*40ms)] duration-200",
+  "group-data-[starting-style]:-translate-y-1.5 group-data-[starting-style]:opacity-0",
+  "group-data-[ending-style]:opacity-0 group-data-[ending-style]:delay-0",
+  "motion-reduce:transition-none",
+);
+
 /**
- * A native modal <dialog>: the browser traps focus, closes it on Escape,
- * makes the page behind it inert and returns focus to the trigger.
+ * Mobile menu on Base UI's Dialog, which handles focus, Escape, outside
+ * clicks, scroll lock and ARIA. The panel opens over the header pill, so the
+ * header appears to expand.
  */
 export function MobileMenu() {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const id = useId();
+  const closeRef = useRef<HTMLButtonElement>(null);
 
-  const close = () => dialogRef.current?.close();
-
-  // Close the menu if the screen becomes wide, since it is mobile only.
+  // The menu is mobile only; close it if the screen becomes wide.
   useEffect(() => {
     if (!open) return;
     const wide = window.matchMedia("(min-width: 768px)");
-    const onWide = () => wide.matches && dialogRef.current?.close();
+    const onWide = () => wide.matches && setOpen(false);
     wide.addEventListener("change", onWide);
     return () => wide.removeEventListener("change", onWide);
   }, [open]);
 
   return (
-    <>
-      <button
-        type="button"
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger
         aria-label="باز کردن منو"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => {
-          // Lock page scroll here and release it in onClose, synchronously,
-          // so a link in the menu can scroll the page the moment it closes.
-          document.documentElement.style.overflow = "hidden";
-          dialogRef.current?.showModal();
-          setOpen(true);
-        }}
-        className={`${iconButton} md:hidden`}
+        className={cn(iconButton, "md:hidden")}
       >
         <Menu aria-hidden="true" className="size-5" />
-      </button>
+      </DialogTrigger>
 
-      <dialog
-        ref={dialogRef}
-        id={id}
-        aria-label="منو"
-        onClose={() => {
-          document.documentElement.style.overflow = "";
-          setOpen(false);
-        }}
-        // A click on the dialog itself, not the panel, is a click outside.
-        onClick={(event) => event.target === event.currentTarget && close()}
-        className="mobile-menu"
-      >
-        <div className="mobile-menu-panel">
+      <DialogPortal>
+        <DialogBackdrop className="z-50" />
+        <DialogPopup
+          initialFocus={closeRef}
+          className={cn(
+            // Same position and width as the header pill.
+            "group fixed inset-x-4 top-4 z-50 sm:inset-x-6",
+            "rounded-[1.75rem] border border-white/8 bg-neutral-900/95 px-2 pt-2 pb-4 shadow-[0_24px_60px_rgb(0_0_0/0.5)]",
+            "origin-top transition-[opacity,translate,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "data-[starting-style]:-translate-y-2 data-[starting-style]:scale-y-92 data-[starting-style]:opacity-0",
+            "data-[ending-style]:-translate-y-2 data-[ending-style]:scale-y-92 data-[ending-style]:opacity-0",
+            "motion-reduce:transition-none",
+          )}
+        >
+          <DialogTitle className="sr-only">منو</DialogTitle>
           <div className="flex items-center justify-between">
             <Link
               href="/"
-              onClick={close}
+              onClick={() => setOpen(false)}
               className="ms-3 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <Logo />
             </Link>
-            <button
-              type="button"
-              autoFocus
+            <DialogClose
+              ref={closeRef}
               aria-label="بستن منو"
-              onClick={close}
               className={iconButton}
             >
               <X aria-hidden="true" className="size-5" />
-            </button>
+            </DialogClose>
           </div>
 
           <nav aria-label="منوی اصلی" className="mt-4">
@@ -87,12 +92,12 @@ export function MobileMenu() {
               {mainNav.map(({ href, label }, index) => (
                 <li
                   key={href}
-                  className="mobile-menu-item"
+                  className={itemClass}
                   style={{ "--i": index } as CSSProperties}
                 >
                   <a
                     href={href}
-                    onClick={close}
+                    onClick={() => setOpen(false)}
                     className="flex h-14 items-center justify-between rounded-xl px-3 text-lg transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-white"
                   >
                     {label}
@@ -107,19 +112,19 @@ export function MobileMenu() {
           </nav>
 
           <div
-            className="mobile-menu-item mt-4"
+            className={cn("mt-4", itemClass)}
             style={{ "--i": mainNav.length } as CSSProperties}
           >
             <ButtonLink
               href="/#brands"
-              onClick={close}
+              onClick={() => setOpen(false)}
               className="h-12 w-full text-base"
             >
               شروع خرید
             </ButtonLink>
           </div>
-        </div>
-      </dialog>
-    </>
+        </DialogPopup>
+      </DialogPortal>
+    </Dialog>
   );
 }
