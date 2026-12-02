@@ -40,3 +40,117 @@ body::before {
   background: url("/images/noise.png") 0 0 / 128px;
   opacity: 0.3;
 }
+
+/*
+ * Mobile menu. It opens from the header pill: the panel sits exactly over the
+ * pill, so the header appears to expand. CSS handles both directions because
+ * a <dialog> leaves the top layer as soon as it closes.
+ */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0;
+  transition:
+    opacity 220ms ease,
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+.mobile-menu[open] {
+  opacity: 1;
+}
+
+/* Match the header's side padding so the panel lines up with the pill. */
+@media (min-width: 640px) {
+  .mobile-menu {
+    padding-inline: 1.5rem;
+  }
+}
+
+.mobile-menu::backdrop {
+  background: rgb(0 0 0 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background 220ms ease,
+    backdrop-filter 220ms ease,
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+.mobile-menu[open]::backdrop {
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.mobile-menu-panel {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 1.75rem;
+  background: rgb(23 23 23 / 0.96);
+  padding: 0.5rem 0.5rem 1rem;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  transform-origin: top center;
+  translate: 0 -0.5rem;
+  scale: 1 0.92;
+  transition:
+    translate 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-menu[open] .mobile-menu-panel {
+  translate: 0;
+  scale: 1;
+}
+
+.mobile-menu-item {
+  opacity: 0;
+  translate: 0 -0.375rem;
+  transition:
+    opacity 200ms ease,
+    translate 200ms ease;
+}
+
+.mobile-menu[open] .mobile-menu-item {
+  opacity: 1;
+  translate: 0;
+  transition-delay: calc(60ms + var(--i) * 40ms);
+}
+
+@starting-style {
+  .mobile-menu[open] {
+    opacity: 0;
+  }
+
+  .mobile-menu[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0);
+  }
+
+  .mobile-menu[open] .mobile-menu-panel {
+    translate: 0 -0.5rem;
+    scale: 1 0.92;
+  }
+
+  .mobile-menu[open] .mobile-menu-item {
+    opacity: 0;
+    translate: 0 -0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .mobile-menu::backdrop,
+  .mobile-menu-panel,
+  .mobile-menu-item {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
