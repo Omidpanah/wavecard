@@ -1,0 +1,1 @@
+export { faqItems } from "./data";

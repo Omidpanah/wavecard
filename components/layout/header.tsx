@@ -12,7 +12,7 @@ export function Header() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 lg:top-5">
       <Container className="px-4 sm:px-6">
-        <div className="pointer-events-auto mx-auto max-w-[46rem] rounded-full border border-white/5 bg-neutral-900/85 p-2 backdrop-blur-xl">
+        <div className="pointer-events-auto mx-auto max-w-[46rem] rounded-full border border-white/5 bg-surface/85 p-2 backdrop-blur-xl">
           <div className="grid grid-cols-[auto_1fr] items-center md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
             <nav
               aria-label="منوی اصلی"

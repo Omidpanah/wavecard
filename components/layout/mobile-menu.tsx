@@ -62,7 +62,7 @@ export function MobileMenu() {
           className={cn(
             // Same position and width as the header pill.
             "group fixed inset-x-4 top-4 z-50 sm:inset-x-6",
-            "rounded-[1.75rem] border border-white/8 bg-neutral-900/95 px-2 pt-2 pb-4 shadow-[0_24px_60px_rgb(0_0_0/0.5)]",
+            "rounded-[1.75rem] border border-white/8 bg-surface/95 px-2 pt-2 pb-4 shadow-[0_24px_60px_rgb(0_0_0/0.5)]",
             "origin-top transition-[opacity,translate,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
             "data-[starting-style]:-translate-y-2 data-[starting-style]:scale-y-92 data-[starting-style]:opacity-0",
             "data-[ending-style]:-translate-y-2 data-[ending-style]:scale-y-92 data-[ending-style]:opacity-0",

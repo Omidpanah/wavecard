@@ -98,7 +98,7 @@ export function HeroScene() {
             <div
               role="group"
               aria-label="انتخاب گیفت کارت"
-              className="flex w-fit gap-1 rounded-full border border-white/10 bg-neutral-900/70 p-1.5 backdrop-blur-xl lg:absolute lg:bottom-14 lg:left-1/2 lg:-translate-x-1/2"
+              className="flex w-fit gap-1 rounded-full border border-white/10 bg-surface/70 p-1.5 backdrop-blur-xl lg:absolute lg:bottom-14 lg:left-1/2 lg:-translate-x-1/2"
             >
               {giftCards.map(({ id, label }) => (
                 <button
