@@ -14,6 +14,7 @@ a recent Next.js whose APIs differ from older versions.
 | Framework               | Next.js 16, App Router, Cache Components, Turbopack  |
 | UI                      | React 19, TypeScript in strict mode                  |
 | Styling                 | Tailwind CSS 4                                       |
+| UI components           | Base UI (`@base-ui/react`), styled with Tailwind     |
 | Client requests         | TanStack Query (`@tanstack/react-query`)             |
 | Client state            | Zustand, only when state must be shared              |
 | Validation              | Zod                                                  |
@@ -51,7 +52,7 @@ it, following "Packages" below.
 ```text
 app/                  Routes only: page, layout, loading, error, route handlers
 components/
-  ui/                 Generic building blocks (button, input, dialog)
+  ui/                 Base UI components styled for the project (dialog, menu)
   layout/             Header, footer, Container
   sections/<name>/    Page sections composed from ui and features
 features/<name>/      One business domain, such as gift-cards, cart or auth
@@ -155,6 +156,37 @@ Zustand rules:
   shades.
 - Design mobile first, and check 375px, 768px, 1024px, 1440px and wider.
 
+## UI components
+
+Build the project's components on Base UI (`@base-ui/react`), a library of
+unstyled, accessible components. It handles focus, keyboard support, ARIA and
+positioning, so that logic is never written by hand.
+
+- Use Base UI for every interactive component it offers: Dialog, AlertDialog,
+  Drawer, Popover, Tooltip, Menu, ContextMenu, NavigationMenu, Select,
+  Combobox, Autocomplete, Tabs, Accordion, Collapsible, Checkbox, Radio,
+  Switch, Slider, NumberField, OTPField, Field, Form, Toast, ScrollArea and the
+  rest. Check its exports before building something interactive.
+- Do not add another component library (Radix, Headless UI, shadcn/ui, MUI) or
+  build these components from scratch.
+- Import each component from its own path:
+  `import { Dialog } from "@base-ui/react/dialog"`.
+- Wrap each Base UI component once in `components/ui/<name>.tsx`, with the
+  project's Tailwind styles. Features and sections import from `components/ui`,
+  not from `@base-ui/react` directly, so a component looks the same everywhere.
+- Style states with the data attributes Base UI sets, such as `data-open`,
+  `data-disabled`, `data-highlighted` and `data-checked`
+  (`data-[open]:bg-white/10`). Check each component's docs for its attributes.
+- Render a part as another element with the `render` prop, for example a menu
+  item as a `next/link` `Link`.
+- The site is right-to-left. Wrap the app once in Base UI's `DirectionProvider`
+  with `direction="rtl"`, so keyboard navigation and popup placement follow RTL.
+- Base UI components are Client Components. Keep each one in the smallest
+  `"use client"` component that needs it.
+- Swiper stays the carousel, since Base UI has none. The mobile menu in
+  `components/layout/mobile-menu.tsx` predates this rule and uses a native
+  `<dialog>`; move it to Base UI's Drawer or Dialog the next time it changes.
+
 ## Icons, images and fonts
 
 - Use `lucide-react` for every UI icon, imported one icon at a time
@@ -173,6 +205,10 @@ Zustand rules:
 - Animate `transform`, `opacity` and `filter`, not layout properties.
 - Respect reduced motion: wrap Motion in `<MotionConfig reducedMotion="user">` and
   guard CSS animations with `prefers-reduced-motion`.
+- Animate Base UI popups with CSS through `data-starting-style` and
+  `data-ending-style`. For Motion, pass a `motion` element through the `render`
+  prop. For exit animations, control the open state yourself, add `keepMounted`
+  to the `Portal` and wrap it in `AnimatePresence`.
 
 ## Language and content
 
